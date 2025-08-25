@@ -1,0 +1,240 @@
+CREATE TABLE tutorias.docente (
+    id_docente INT PRIMARY KEY,
+    nom_docente VARCHAR(10),
+    ape_docente VARCHAR(15),
+    correo VARCHAR(30),
+    telefono INT,
+    registro_doc TIMESTAMP
+);
+
+CREATE TABLE tutorias.estudiantes (
+    id_estudiante INT PRIMARY KEY,
+    nom_estudiante VARCHAR(10),
+    ape_estudiante VARCHAR(15),
+    correo VARCHAR(30),
+    telefono INT,
+    registro_est TIMESTAMP
+);
+
+CREATE TABLE tutorias.materia (
+    id_materia INT PRIMARY KEY,
+    nombre_materia VARCHAR(15)
+);
+
+CREATE TABLE tutorias.tutorias (
+    id_tutoria INT PRIMARY KEY,
+    tema VARCHAR(15),
+    fecha DATE,
+    hora TIME,
+    id_docente INT,
+    id_estudiante INT,
+    FOREIGN KEY (id_docente) REFERENCES docente(id_docente)
+        ON UPDATE CASCADE ON DELETE CASCADE,
+    FOREIGN KEY (id_estudiante) REFERENCES estudiantes(id_estudiante)
+        ON UPDATE CASCADE ON DELETE CASCADE
+);
+
+CREATE TABLE tutorias.notas (
+    id_nota INT PRIMARY KEY,
+    id_materia INT,
+    nota FLOAT,
+    id_estudiante INT,
+    FOREIGN KEY (id_materia) REFERENCES materia(id_materia)
+        ON UPDATE CASCADE ON DELETE CASCADE,
+    FOREIGN KEY (id_estudiante) REFERENCES estudiantes(id_estudiante)
+        ON UPDATE CASCADE ON DELETE CASCADE
+);
+
+CREATE TABLE tutorias.docente_materia (
+    id_docente INT,
+    id_materia INT,
+    PRIMARY KEY (id_docente, id_materia),
+    FOREIGN KEY (id_docente) REFERENCES docente(id_docente)
+        ON UPDATE CASCADE ON DELETE CASCADE,
+    FOREIGN KEY (id_materia) REFERENCES materia(id_materia)
+        ON UPDATE CASCADE ON DELETE CASCADE
+);
+
+ALTER TABLE tutorias.docente MODIFY telefono BIGINT;
+ALTER TABLE tutorias.estudiantes MODIFY telefono BIGINT;
+
+-- DOCENTES
+INSERT INTO tutorias.docente (id_docente, nom_docente, ape_docente, correo, telefono, registro_doc) VALUES
+(1, 'Mario', 'Luna', 'mario.luna@uni.edu', '3201111001', NOW()),
+(2, 'Claudia', 'Rincon', 'claudia.rincon@uni.edu', '3201111002', NOW()),
+(3, 'Hector', 'Valdez', 'hector.valdez@uni.edu', '3201111003', NOW()),
+(4, 'Gloria', 'Ruiz', 'gloria.ruiz@uni.edu', '3201111004', NOW()),
+(5, 'Pablo', 'Mendoza', 'pablo.mendoza@uni.edu', '3201111005', NOW()),
+(6, 'Liliana', 'Avila', 'liliana.avila@uni.edu', '3201111006', NOW()),
+(7, 'Mauricio', 'Herrera', 'mauricio.herrera@uni.edu', '3201111007', NOW()),
+(8, 'Karina', 'Diaz', 'karina.diaz@uni.edu', '3201111008', NOW()),
+(9, 'Raul', 'Suarez', 'raul.suarez@uni.edu', '3201111009', NOW()),
+(10, 'Beatriz', 'Camacho', 'beatriz.camacho@uni.edu', '3201111010', NOW()),
+(11, 'Orlando', 'Vega', 'orlando.vega@uni.edu', '3201111011', NOW()),
+(12, 'Teresa', 'Ramirez', 'teresa.ramirez@uni.edu', '3201111012', NOW()),
+(13, 'Nicolas', 'Fonseca', 'nicolas.fonseca@uni.edu', '3201111013', NOW()),
+(14, 'Carla', 'Jimenez', 'carla.jimenez@uni.edu', '3201111014', NOW()),
+(15, 'Adrian', 'Lopez', 'adrian.lopez@uni.edu', '3201111015', NOW()),
+(16, 'Diana', 'Morales', 'diana.morales@uni.edu', '3201111016', NOW()),
+(17, 'Hugo', 'Cruz', 'hugo.cruz@uni.edu', '3201111017', NOW()),
+(18, 'Elena', 'Cardenas', 'elena.cardenas@uni.edu', '3201111018', NOW()),
+(19, 'Rafael', 'Gutierrez', 'rafael.gutierrez@uni.edu', '3201111019', NOW()),
+(20, 'Silvia', 'Pineda', 'silvia.pineda@uni.edu', '3201111020', NOW()),
+(21, 'Camila', 'Ortega', 'camila.ortega@uni.edu', '3201111021', NOW()),
+(22, 'Jorge', 'Serrano', 'jorge.serrano@uni.edu', '3201111022', NOW()),
+(23, 'Andrea', 'Mora', 'andrea.mora@uni.edu', '3201111023', NOW()),
+(24, 'Rodrigo', 'Mejia', 'rodrigo.mejia@uni.edu', '3201111024', NOW()),
+(25, 'Tatiana', 'Acosta', 'tatiana.acosta@uni.edu', '3201111025', NOW()),
+(26, 'Ivan', 'Reyes', 'ivan.reyes@uni.edu', '3201111026', NOW()),
+(27, 'Paula', 'Cortes', 'paula.cortes@uni.edu', '3201111027', NOW()),
+(28, 'Sergio', 'Lara', 'sergio.lara@uni.edu', '3201111028', NOW()),
+(29, 'Lorena', 'Nieto', 'lorena.nieto@uni.edu', '3201111029', NOW()),
+(30, 'Victor', 'Salas', 'victor.salas@uni.edu', '3201111030', NOW());
+
+ALTER TABLE tutorias.estudiantes MODIFY telefono VARCHAR(15);
+ALTER TABLE tutorias.docente MODIFY telefono VARCHAR(15);
+
+INSERT INTO tutorias.estudiantes (id_estudiante, nom_estudiante, ape_estudiante, correo, telefono, registro_est) VALUES
+(1, 'Monica', 'Guzman', 'monica.guzman@uni.edu', '3112222001', NOW()),
+(2, 'Felipe', 'Cano', 'felipe.cano@uni.edu', '3112222002', NOW()),
+(3, 'Sofia', 'Hernandez', 'sofia.hernandez@uni.edu', '3112222003', NOW()),
+(4, 'Andres', 'Lozano', 'andres.lozano@uni.edu', '3112222004', NOW()),
+(5, 'Juliana', 'Ruiz', 'juliana.ruiz@uni.edu', '3112222005', NOW()),
+(6, 'Mateo', 'Castro', 'mateo.castro@uni.edu', '3112222006', NOW()),
+(7, 'Carolina', 'Salazar', 'carolina.salazar@uni.edu', '3112222007', NOW()),
+(8, 'Juan', 'Peña', 'juan.pena@uni.edu', '3112222008', NOW()),
+(9, 'Camilo', 'Rivera', 'camilo.rivera@uni.edu', '3112222009', NOW()),
+(10, 'Daniela', 'Ortiz', 'daniela.ortiz@uni.edu', '3112222010', NOW()),
+(11, 'Miguel', 'Cortes', 'miguel.cortes@uni.edu', '3112222011', NOW()),
+(12, 'Laura', 'Vargas', 'laura.vargas@uni.edu', '3112222012', NOW()),
+(13, 'Ricardo', 'Mendoza', 'ricardo.mendoza@uni.edu', '3112222013', NOW()),
+(14, 'Angela', 'Pardo', 'angela.pardo@uni.edu', '3112222014', NOW()),
+(15, 'Sebastian', 'Diaz', 'sebastian.diaz@uni.edu', '3112222015', NOW()),
+(16, 'Valeria', 'Herrera', 'valeria.herrera@uni.edu', '3112222016', NOW()),
+(17, 'Manuel', 'Jimenez', 'manuel.jimenez@uni.edu', '3112222017', NOW()),
+(18, 'Cristina', 'Luna', 'cristina.luna@uni.edu', '3112222018', NOW()),
+(19, 'Oscar', 'Camacho', 'oscar.camacho@uni.edu', '3112222019', NOW()),
+(20, 'Natalia', 'Martinez', 'natalia.martinez@uni.edu', '3112222020', NOW()),
+(21, 'Diego', 'Avila', 'diego.avila@uni.edu', '3112222021', NOW()),
+(22, 'Luisa', 'Fonseca', 'luisa.fonseca@uni.edu', '3112222022', NOW()),
+(23, 'Esteban', 'Gomez', 'esteban.gomez@uni.edu', '3112222023', NOW()),
+(24, 'Tatiana', 'Cardenas', 'tatiana.cardenas@uni.edu', '3112222024', NOW()),
+(25, 'Fernando', 'Reyes', 'fernando.reyes@uni.edu', '3112222025', NOW()),
+(26, 'Paola', 'Cruz', 'paola.cruz@uni.edu', '3112222026', NOW()),
+(27, 'Martin', 'Gutierrez', 'martin.gutierrez@uni.edu', '3112222027', NOW()),
+(28, 'Elena', 'Rincon', 'elena.rincon@uni.edu', '3112222028', NOW()),
+(29, 'Santiago', 'Mejia', 'santiago.mejia@uni.edu', '3112222029', NOW()),
+(30, 'Gabriela', 'Suarez', 'gabriela.suarez@uni.edu', '3112222030', NOW());
+
+INSERT INTO tutorias.materia (id_materia, nombre_materia) VALUES
+(1, 'Algebra'),
+(2, 'FisicaI'),
+(3, 'QuimicaGen'),
+(4, 'BiologiaCel'),
+(5, 'ProgJava'),
+(6, 'BDatos'),
+(7, 'RedesI'),
+(8, 'EstadisticaI'),
+(9, 'AlgoritmosI'),
+(10, 'EticaUniv');
+
+INSERT INTO tutorias.docente_materia (id_docente, id_materia) VALUES
+(1,1),(1,5),
+(2,2),(2,6),
+(3,3),(3,7),
+(4,4),(4,8),
+(5,5),(5,9),
+(6,6),(6,10),
+(7,7),(7,1),
+(8,8),(8,2),
+(9,9),(9,3),
+(10,10),(10,4),
+(11,1),(11,6),
+(12,2),(12,7),
+(13,3),(13,8),
+(14,4),(14,9),
+(15,5),(15,10),
+(16,6),(16,1),
+(17,7),(17,2),
+(18,8),(18,3),
+(19,9),(19,4),
+(20,10),(20,5),
+(21,1),(21,7),
+(22,2),(22,8),
+(23,3),(23,9),
+(24,4),(24,10),
+(25,5),(25,1),
+(26,6),(26,2),
+(27,7),(27,3),
+(28,8),(28,4),
+(29,9),(29,5),
+(30,10),(30,6);
+
+INSERT INTO tutorias.tutorias (id_tutoria, tema, fecha, hora, id_docente, id_estudiante) VALUES
+(1, 'Ecuaciones', '2025-09-01', '09:00:00', 1, 1),
+(2, 'MecanicaBas', '2025-09-01', '10:15:00', 2, 2),
+(3, 'Reacciones', '2025-09-02', '11:00:00', 3, 3),
+(4, 'Botanica', '2025-09-02', '12:30:00', 4, 4),
+(5, 'JavaLoops', '2025-09-03', '08:45:00', 5, 5),
+(6, 'SQL Func', '2025-09-03', '10:20:00', 6, 6),
+(7, 'IPv6Conf', '2025-09-04', '14:00:00', 7, 7),
+(8, 'EstadProb', '2025-09-04', '15:30:00', 8, 8),
+(9, 'AlgPilas', '2025-09-05', '08:30:00', 9, 9),
+(10, 'EticaSoc', '2025-09-05', '09:45:00', 10, 10),
+(11, 'CalculoDer', '2025-09-06', '11:00:00', 11, 11),
+(12, 'ElectroOnd', '2025-09-06', '13:15:00', 12, 12),
+(13, 'OrgQuim', '2025-09-07', '09:00:00', 13, 13),
+(14, 'MicroBio', '2025-09-07', '10:40:00', 14, 14),
+(15, 'PythonBas', '2025-09-08', '14:00:00', 15, 15),
+(16, 'SQLIndex', '2025-09-08', '15:30:00', 16, 16),
+(17, 'RedLAN', '2025-09-09', '09:30:00', 17, 17),
+(18, 'RegLin', '2025-09-09', '11:20:00', 18, 18),
+(19, 'TeoriaComp', '2025-09-10', '10:15:00', 19, 19),
+(20, 'BioEtica', '2025-09-10', '12:00:00', 20, 20),
+(21, 'TrigFunc', '2025-09-11', '08:40:00', 21, 21),
+(22, 'CamposMag', '2025-09-11', '10:00:00', 22, 22),
+(23, 'QuimFis', '2025-09-12', '14:20:00', 23, 23),
+(24, 'ZooVerte', '2025-09-12', '15:30:00', 24, 24),
+(25, 'POOAvanz', '2025-09-13', '09:00:00', 25, 25),
+(26, 'ERDDiag', '2025-09-13', '10:15:00', 26, 26),
+(27, 'SwitchVLAN', '2025-09-14', '08:45:00', 27, 27),
+(28, 'InferEst', '2025-09-14', '10:00:00', 28, 28),
+(29, 'GrafDir', '2025-09-15', '14:30:00', 29, 29),
+(30, 'EticaTrab', '2025-09-15', '15:00:00', 30, 30);
+
+INSERT INTO tutorias.notas (id_nota, id_materia, nota, id_estudiante) VALUES
+(1, 1, 3.7, 1),
+(2, 2, 4.2, 2),
+(3, 3, 3.5, 3),
+(4, 4, 4.1, 4),
+(5, 5, 3.9, 5),
+(6, 6, 4.4, 6),
+(7, 7, 3.6, 7),
+(8, 8, 4.7, 8),
+(9, 9, 3.8, 9),
+(10, 10, 4.3, 10),
+(11, 1, 3.2, 11),
+(12, 2, 4.5, 12),
+(13, 3, 3.6, 13),
+(14, 4, 4.0, 14),
+(15, 5, 4.9, 15),
+(16, 6, 3.3, 16),
+(17, 7, 4.1, 17),
+(18, 8, 3.7, 18),
+(19, 9, 4.8, 19),
+(20, 10, 3.5, 20),
+(21, 1, 4.0, 21),
+(22, 2, 3.8, 22),
+(23, 3, 4.4, 23),
+(24, 4, 3.1, 24),
+(25, 5, 4.7, 25),
+(26, 6, 3.9, 26),
+(27, 7, 4.2, 27),
+(28, 8, 3.4, 28),
+(29, 9, 4.6, 29),
+(30, 10, 3.8, 30);
+
+select * from tutorias.docente;
+select * from tutorias.notas;
+select * from tutorias.tutorias;
+select * from tutorias.materia;
